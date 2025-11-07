@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 320px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .resultado {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Conversor de Temperatura</h2>
+        <p>Digite a temperatura em Celsius (°C):</p>
+        <input type="number" id="celsius" placeholder="Ex: 25">
+        <br>
+        <button onclick="converter()">Converter</button>
+
+        <div class="resultado" id="resultado"></div>
+    </div>
+
+    <script>
+        function converter() {
+            const celsius = parseFloat(document.getElementById("celsius").value);
+            if (isNaN(celsius)) {
+                document.getElementById("resultado").innerHTML = "<p style='color:red;'>Por favor, insira um número válido.</p>";
+                return;
+            }
+
+            const fahrenheit = (celsius * 9 / 5) + 32;
+            const kelvin = celsius + 273.15;
+
+            document.getElementById("resultado").innerHTML = `
+                <h3>----- Conversão de Temperaturas -----</h3>
+                <p><strong>Temperatura em Celsius:</strong> ${celsius.toFixed(2)} °C</p>
+                <p><strong>Temperatura em Fahrenheit:</strong> ${fahrenheit.toFixed(2)} °F</p>
+                <p><strong>Temperatura em Kelvin:</strong> ${kelvin.toFixed(2)} K</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
